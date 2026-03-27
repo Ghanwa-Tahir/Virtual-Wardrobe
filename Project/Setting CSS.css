@@ -1,0 +1,108 @@
+body {
+    background-color: #ac3b61;
+    font-family: Arial, sans-serif;
+}
+
+.SettingsPage {
+    width: 60%;
+    margin: 0 auto;
+    margin-top: 60px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.SettingsPage h1 {
+    font-size: 2.5em;
+    font-family: "Shantell Sans", cursive;
+    font-weight: bold;
+    color: #f8f2de;
+    text-shadow: 0px 0px 2px #123c69;
+}
+
+.account-info,
+.setting-links {
+    background-color: #f8f2de;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    color: #123c69;
+}
+
+.account-info h2,
+.setting-links h2 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.account-info p {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+.setting-links button {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px;
+    font-size: 1em;
+    color: #fff;
+    background-color: #123c69;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.setting-links button:hover {
+    background-color: #082646;
+}
+
+/* Media Queries for Responsiveness */
+
+/* For tablets and smaller screens (width <= 768px) */
+@media (max-width: 768px) {
+    .SettingsPage {
+        width: 80%;
+        margin-top: 40px;
+    }
+
+    .SettingsPage h1 {
+        font-size: 2em;
+    }
+
+    .account-info,
+    .setting-links {
+        padding: 15px;
+    }
+
+    .setting-links button {
+        width: 90%;
+    }
+}
+
+/* For mobile screens (width <= 480px) */
+@media (max-width: 480px) {
+    .SettingsPage {
+        width: 95%;
+        margin-top: 30px;
+    }
+
+    .SettingsPage h1 {
+        font-size: 1.8em;
+    }
+
+    .account-info h2,
+    .setting-links h2 {
+        font-size: 1.2em;
+    }
+
+    .account-info p {
+        font-size: 1em;
+    }
+
+    .setting-links button {
+        width: 100%;
+        font-size: 0.9em;
+    }
+}

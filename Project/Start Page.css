@@ -1,0 +1,148 @@
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 0;
+      /* Behind the modal */
+    }
+
+    /* Pop-up modal container */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    /* Pop-up content */
+    .modal-content {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      width: 400px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Container for three dots and login */
+    .three-dots-container {
+      position: absolute;
+      top: 20px;
+      right: 10px;
+    }
+
+    /* Three-dots icon */
+    .three-dots-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: gray;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-container {
+      display: none;
+      position: absolute;
+      top: 35px;
+      right: 10px;
+      background-color: rgb(72, 71, 71);
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2;
+    }
+
+    /* Login text inside the container */
+    .login-container a {
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .login-container a:hover {
+      color: #123c69;
+    }
+
+    /* Enhanced button styling */
+    button {
+      background-color: #123c69;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* Button hover effects */
+    button:hover {
+      background-color: gainsboro;
+      transform: scale(1.05);
+    }
+
+  /* Media Queries for responsiveness */
+@media (max-width: 768px) {
+  /* Adjust modal content width for smaller screens */
+  .modal-content {
+    width: 70%; /* Reduced from 90% for narrower view */
+    padding: 20px;
+  }
+
+  /* Adjust three dots container */
+  .three-dots-container {
+    top: 10px;
+    right: 10px;
+  }
+
+  /* Adjust button size */
+  button {
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+
+  /* Make iframe cover entire screen */
+  iframe {
+    height: 100vh;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Adjust modal content further for very small screens */
+  .modal-content {
+    width: 85%; /* Reduced further for small devices */
+    padding: 15px;
+  }
+
+  /* Make the text size smaller for smaller screens */
+  h2 {
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

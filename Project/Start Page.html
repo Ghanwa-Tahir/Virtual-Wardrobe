@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Page</title>
+  <link rel="stylesheet" href="Start Page.css">
+</head>
+<body>
+
+  <!-- Background iframe -->
+  <iframe src="home.html"></iframe>
+
+  <!-- Pop-up modal -->
+  <div class="modal" id="popup">
+    <div class="modal-content">
+      <div class="three-dots-container">
+        <button class="three-dots-btn">⋮</button>
+        <div class="login-container" id="login-container">
+          <a href="Form.html">Login</a>
+        </div>
+      </div>
+      <h2>Register First</h2>
+      <p>To access the features of this website, registering yourself is required.
+        Create your account quickly and easily to enjoy seamless navigation.
+        Registration ensures personalized features and secure access.
+        Don’t wait register now and unlock the best experience!</p>
+      <button><a href="Form.html">Register</a></button>
+    </div>
+  </div>
+
+  <script>
+    // Show modal after 5 seconds
+    setTimeout(() => {
+      document.getElementById("popup").style.display = "flex";
+    }, 5000);
+
+    // Toggle login container visibility
+    document.querySelector(".three-dots-btn").addEventListener("click", () => {
+      const loginContainer = document.getElementById("login-container");
+      loginContainer.style.display = loginContainer.style.display === "block" ? "none" : "block";
+    });
+  </script>
+
+</body>
+
+</html>

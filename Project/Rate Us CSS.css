@@ -1,0 +1,214 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: rgb(12, 15, 24);
+	color: White;
+	width: 100%;
+	height: 100vh;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	align-items: center;
+}
+
+#rating_card,
+#thanks_card {
+	margin: auto;
+	background-color: rgb(23, 33, 57);
+	padding: 2rem;
+	width: 50%;
+	height: 100%;
+	border-radius: 25px;
+	position: relative;
+	transition: all 0.2s linear;
+}
+
+.star_icon {
+	padding: 0.4rem 0.5rem;
+	padding-bottom: 0.2rem;
+	border-radius: 50%;
+	width: 9%;
+	height: 9%;
+	position: relative;
+}
+
+.stra_icon img {
+	width: 100%;
+	height: 100%;
+}
+
+.text_part {
+	margin-top: 25px;
+}
+
+.text_part h1 {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.text_part p {
+	margin-top: 15px;
+	color: rgb(143, 153, 166);
+	font-size: 15px;
+	font-weight: 400;
+}
+
+.rating_btn {
+	margin-top: 20px;
+	text-align: center;
+
+}
+
+.rating_btn ul li {
+	list-style-type: none;
+	display: inline-block;
+	padding: 0rem 0.3rem;
+
+}
+
+.rating_btn button {
+	border: none;
+	border-radius: 50%;
+	background-color: rgb(43, 51, 69);
+	color: rgb(109, 118, 131);
+	font-size: 12px;
+	font-weight: 700;
+	padding: 0.8rem 1rem;
+	cursor: pointer;
+	transition: 0.2s linear;
+}
+
+.rating_btn button:hover {
+	background-color: #ac3b61;
+	color: var(--White);
+}
+
+.submit_btn {
+	margin-top: 25px;
+
+}
+
+.submit_btn button {
+	border: none;
+	background-color: #ac3b61;
+	color: White;
+	width: 100%;
+	font-size: 15px;
+	font-weight: 700;
+	text-transform: uppercase;
+	text-align: center;
+	letter-spacing: 3px;
+	padding: 0.5rem 0.2rem;
+	border-radius: 25px;
+	cursor: pointer;
+	transition: 0.2s linear;
+}
+
+.submit_btn button:hover {
+	background-color: White;
+	color: #ac3b61;
+}
+
+#footer {
+	margin: auto;
+	margin-top: 20px;
+	text-align: center;
+}
+
+small a {
+	text-decoration: none;
+	color: white;
+	transition: 0.2s linear;
+}
+
+small a:hover {
+	color: #ac3b61;
+}
+
+#thanks_card {
+	text-align: center;
+}
+
+#thanks_card .result {
+	margin-top: 25px;
+	margin-left: 4rem;
+}
+
+#thanks_card .result p {
+	font-size: 14px;
+	color: #ac3b61;
+	background-color: rgb(43, 51, 69);
+	padding: 0.3rem;
+	border-radius: 25px;
+	width: 70%;
+}
+
+#thanks_card .text {
+	margin-top: 2rem;
+}
+
+#thanks_card .text h1 {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+#thanks_card .text p {
+	margin-top: 15px;
+	font-size: 14px;
+	color: rgb(143, 153, 166);
+}
+
+@media (max-width: 600px) {
+	body {
+
+		padding: 0rem 1rem;
+	}
+
+	#rating_card,
+	#thanks_card {
+		margin: auto;
+		padding: 1rem;
+		width: 100%;
+	}
+
+	.star_icon {
+		background-color: rgb(43, 51, 69);
+		padding: 0.4rem 0.5rem;
+		padding-bottom: 0.2rem;
+		border-radius: 50%;
+		width: 11%;
+		height: 11%;
+		position: relative;
+	}
+
+	.rating_btn ul li {
+		list-style-type: none;
+		display: inline-block;
+		padding: 0rem 0.2rem;
+
+	}
+}
+.back-button {
+    background-color: #123c69;
+    color: #fff;
+    font-weight: bold;
+    position: absolute;
+    bottom: 10px;
+	border-radius: 5px;
+    margin-left: -1000px;
+    width: auto;
+    padding: 8px 15px;
+  }
+  
+  .back-button:hover {
+    background-color: #2c2f38;
+  }
+  
+  .update-button:hover {
+    background-color: #ac3b61;
+  }

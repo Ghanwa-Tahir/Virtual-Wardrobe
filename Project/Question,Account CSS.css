@@ -1,0 +1,115 @@
+body {
+    background-color: rgb(12, 15, 24);
+}
+
+#Border {
+    margin: auto;
+    padding: 30px;
+    background-color: rgb(43, 51, 69);
+    color: White;
+    margin-top: 120px;
+    width: 30%;
+    height: 120%;
+    border-radius: 25px;
+}
+
+.word {
+    margin: 10px;
+    padding: 3px;
+}
+
+input {
+    width: 330px;
+    height: 30px;
+    margin-left: 18px;
+    margin-top: 8px;
+    border-radius: 3px;
+    border: none;
+}
+
+input,
+textarea {
+    width: 330px;
+    height: 30px;
+    margin-left: 18px;
+    margin-top: 8px;
+    border-radius: 3px;
+    border: none;
+}
+
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+button {
+    margin-top: 10px;
+    width: 300px;
+    height: 35px;
+    margin-left: 38px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ac3b61;
+    color: White;
+    font-weight: bold;
+}
+
+/* Media Queries for Responsiveness */
+
+/* For tablets and small screens (width <= 768px) */
+@media (max-width: 768px) {
+    #Border {
+        width: 70%;
+        margin-top: 80px;
+        padding: 20px;
+    }
+
+    input {
+        width: 90%;
+        margin-left: 5%;
+    }
+
+    button {
+        width: 80%;
+        margin-left: 10%;
+    }
+}
+
+/* For mobile screens (width <= 480px) */
+@media (max-width: 480px) {
+    #Border {
+        width: 90%;
+        margin-top: 50px;
+        padding: 15px;
+    }
+
+    input {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    button {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+.back-button {
+    background-color: #123c69;
+    color: #fff;
+    font-weight: bold;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    padding: 8px 15px;
+}
+
+.back-button:hover {
+    background-color: #2c2f38;
+}
+
+.update-button:hover {
+    background-color: #ac3b61;
+}

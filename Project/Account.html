@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="Question,Account CSS.css">
+    <title> Account Info Page</title>
+</head>
+<body>
+    <form>
+        <div id="Border">
+            <h3>Change Your Account Information</h3>
+            <div>
+                <label class="word">Username</label><input type="text" placeholder="Enter your Username" id="UserName"/>
+                <br /><br />
+                <label class="word">Email</label><input type="email" placeholder="Enter your Email" id="Email" />
+                <br /><br />
+                <label class="word">Password</label><input type="text-area" placeholder="Enter your Password" id="Password" />
+                <br /><br />
+
+                <button onclick="Click()">Update</button>
+            </div>
+        </div>
+    </form>
+    <button class="back-button" onclick="goBack()">Back</button>
+</body>
+<script>
+     function Click() {
+        var userName = document.getElementById("UserName").value;
+        var email = document.getElementById("Email").value;
+        var password = document.getElementById("Password").value;
+
+        if (!userName || !email || !password) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+
+        if (userName.length == 15) {
+            alert("Username must of less than 15 characters.");
+            return false;
+        }
+        if (userName.match(/[^a-zA-Z]/)) {
+            alert("Username can only contain letters");
+            return false;
+        }
+        if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+            alert("Invalid email format.");
+            return false;
+        }
+        if (password.length !== 8) {
+				alert("Password must be 8 characters long.");
+				return false;
+			}
+            window.alert("Message Send Successfully!");
+            setTimeout(function () {
+                window.location.href = 'home.html';
+            }, 1000);
+        }
+         
+    
+    function goBack() {
+  window.history.back();
+}
+</script>
+</html>

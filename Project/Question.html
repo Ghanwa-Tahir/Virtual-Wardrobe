@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="Question,Account CSS.css">
+    <title>Question Page</title>
+</head>
+
+<body>
+    <form action="https://formspree.io/f/mdkorogk" method="POST">
+        <div id="Border">
+            <div>
+                <label class="word" for="Name">Name</label>
+                <input type="text" name="name" id="Name" placeholder="Enter your Name" required />
+                <br /><br />
+                
+                <label class="word" for="Email">Email</label>
+                <input type="email" name="email" id="Email" placeholder="Enter your Email" required />
+                <br /><br />
+                
+                <label class="word" for="Question">Message</label>
+                <textarea name="message" id="Question" placeholder="Enter your Question" required></textarea>
+                <br /><br />
+
+                <button type="submit">Submit</button>
+            </div>
+        </div>
+    </form>
+    <button class="back-button" onclick="goBack()">Back</button>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+
+</html>

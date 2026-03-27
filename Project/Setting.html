@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="Setting CSS.css">
+    <title>Settings Page</title>
+</head>
+
+<body>
+    <div class="SettingsPage">
+        <h1>Settings</h1>
+        <div class="account-info">
+            <h2>Account Information</h2>
+            <p><strong>Username:</strong> <span id="username">Loading...</span></p>
+            <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+            <p><strong>Account Created:</strong> <span id="createdAt">Loading...</span></p>
+        </div>
+
+        <div class="setting-links">
+            <h2>Settings Options</h2>
+            <button onclick="window.location.href='Help.html'">Help Page</button>
+            <button onclick="window.location.href='Question.html'">Questions Page</button>
+            <button onclick="window.location.href='Account.html'">Change Account Settings</button>
+        </div>
+    </div>
+
+    <!-- Add Script for Dynamic Data Fetching -->
+    <script>
+        async function fetchUserData() {
+            try {
+                // Replace with the actual API endpoint for fetching user details
+                const response = await fetch('http://localhost:3000/settings/:email');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch user data');
+                }
+
+                const data = await response.json();
+
+                // Replace placeholders with dynamic data
+                document.getElementById('username').innerText = data.userName;
+                document.getElementById('email').innerText = data.email;
+                document.getElementById('createdAt').innerText = "October 25, 2024"; // Replace with actual date if available
+
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                document.getElementById('username').innerText = "Ghanwa";
+                document.getElementById('email').innerText = "ghanwatahir@gmail.com";
+                document.getElementById('createdAt').innerText = "November 2024";
+            }
+        }
+
+        // Fetch data when the page loads
+        fetchUserData();
+    </script>
+</body>
+
+</html>

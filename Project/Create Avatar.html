@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="Create Avatar.css">
+    <title>Create Avatar Page</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="wardrobe-container">
+        <div class="outfit-sidebar">
+            <div class="category-bar">
+                <button onclick="showCategory('casual')">Casual</button>
+                <button onclick="showCategory('formal')">Formal</button>
+                <button onclick="showCategory('party')">Party</button>
+            </div>
+            <div id="outfit-templates">
+                <p>Select a category above to view outfits.</p>
+            </div>
+            <div id="outfit-images" style="display: none;">
+                <!-- Outfits will be displayed here dynamically -->
+            </div>
+        </div>
+        <div class="avatar-display">
+            <model-viewer id="avatarModel" src="avatar5.glb" alt="3D Avatar" ar auto-rotate camera-controls shadow-intensity="1" environment-image="neutral"></model-viewer>
+        </div>
+    </div>
+    
+    <button class="back-button" onclick="goBack()">Back</button>
+    <button class="save-button" onclick="saveChanges()">Save</button>
+
+    <script>
+        function goBack() {
+            window.location.href = 'home.html'; // Redirect to homepage
+        }
+        
+        function saveChanges() {
+            const modelViewer = document.getElementById('avatarModel');
+            const modelUrl = modelViewer.getAttribute('src');
+
+            // Create a temporary link element
+            const link = document.createElement('a');
+            link.href = modelUrl;
+            link.download = 'avatar.glb'; // Set the filename for download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert("Your avatar has been downloaded!");
+        }
+
+        function changeAvatar(avatarSrc) {
+            const modelViewer = document.getElementById('avatarModel');
+            modelViewer.setAttribute('src', avatarSrc); // Change avatar in real-time
+        }
+
+        function showCategory(category) {
+            const outfitsContainer = document.getElementById('outfit-images');
+            outfitsContainer.style.display = "block"; // Show outfit templates
+
+            let imagesHTML = ''; // Prepare images HTML for the selected category
+
+            if (category === 'casual') {
+                imagesHTML = `
+                    <img src="Template 1.png" width="100px" height="130px" alt="Template 1" onclick="changeAvatar('avatar3.glb')"/>
+                    <img src="Template 5.png" width="100px" height="130px" alt="Template 2" onclick="changeAvatar('avatar5.glb')"/>
+                    <img src="Template 12.png" width="100px" height="130px" alt="Template 3" onclick="changeAvatar('avatar12.glb')"/>
+                    <img src="Template 6.png" width="100px" height="130px" alt="Template 4" onclick="changeAvatar('avatar6.glb')"/>
+                `;
+            } else if (category === 'formal') {
+                imagesHTML = `
+                    <img src="Template 3.png" width="100px" height="130px" alt="Template 5" onclick="changeAvatar('avatar2.glb')"/>
+                    <img src="Template 8.png" width="100px" height="130px" alt="Template 6" onclick="changeAvatar('avatar8.glb')"/>
+                    <img src="Template 7.png" width="100px" height="130px" alt="Template 7" onclick="changeAvatar('avatar7.glb')"/>
+                    <img src="Template 4.png" width="100px" height="130px" alt="Template 8" onclick="changeAvatar('avatar1.glb')"/>
+                `;
+            } else if (category === 'party') {
+                imagesHTML = `
+                    <img src="Template 2.png" width="100px" height="130px" alt="Template 9" onclick="changeAvatar('avatar4.glb')"/>
+                    <img src="Template 10.png" width="100px" height="130px" alt="Template 10" onclick="changeAvatar('avatar10.glb')"/>
+                    <img src="Template 9.png" width="100px" height="130px" alt="Template 11" onclick="changeAvatar('avatar9.glb')"/>
+                    <img src="Template 11.png" width="100px" height="130px" alt="Template 12" onclick="changeAvatar('avatar11.glb')"/>
+                `;
+            }
+
+            outfitsContainer.innerHTML = imagesHTML;
+        }
+
+        function applyPattern(event) {
+            const file = event.target.files[0]; // Get the selected file
+            const imageNameElement = document.getElementById('imageName'); // Update the #imageName element
+
+            if (file) {
+                imageNameElement.textContent = `Selected: ${file.name}`;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const textureUrl = e.target.result;
+                    console.log('Texture URL:', textureUrl); // This will show the URL of the loaded texture
+
+                    const modelViewer = document.querySelector('#avatarModel');
+                    const texture = new THREE.TextureLoader().load(textureUrl); // Load the texture
+                    texture.flipY = false; // Make sure it's oriented correctly
+
+                    modelViewer.addEventListener('scene-graph-ready', async () => {
+                        try {
+                            const scene = modelViewer.scene;
+                            if (!scene) {
+                                console.error('Scene not found');
+                                return;
+                            }
+
+                            // Traverse the scene and apply the texture to the required objects
+                            scene.traverse((node) => {
+                                if (node.name === 'Wolf3D_Outfit_Bottom' || node.name === 'Wolf3D_Outfit_Top') {
+                                    if (node.material) {
+                                        node.material.map = texture;
+                                        node.material.needsUpdate = true;
+                                        console.log(`Texture applied to: ${node.name}`);
+                                    } else {
+                                        console.warn(`Material not found for: ${node.name}`);
+                                    }
+                                }
+                            });
+                        } catch (err) {
+                            console.error('Failed to load texture:', err);
+                        }
+                    });
+                };
+                reader.readAsDataURL(file); // Read the file
+            } else {
+                imageNameElement.textContent = 'No file selected';
+                alert('No file selected. Please upload a valid image.');
+            }
+        }
+    </script>
+</body>
+</html>

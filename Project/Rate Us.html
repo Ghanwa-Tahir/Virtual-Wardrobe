@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+	 <link rel="stylesheet" href="Rate Us CSS.css">
+	 <title>Rate Us Page</title>
+</head>
+<body>
+
+   <main>
+    <div id="rating_card">
+      <div class="star_icon">
+        <img src="star (2).png" alt="star icon" width="70px" height="70px">
+      </div>
+
+      <div class="text_part">
+        <h1>How did we do?</h1>
+        <p>Please let us know how we did with your support request. All feedback is appreciated to help us improve our offering!</p>
+      </div>
+
+      <div class="rating_btn">
+        <ul>
+          <li><button onclick="active(1);">1</button></li>
+          <li><button onclick="active(2);">2</button></li>
+          <li><button onclick="active(3);">3</button></li>
+          <li><button onclick="active(4);">4</button></li>
+          <li><button onclick="active(5);">5</button></li>
+        </ul>
+      </div>
+
+      <div class="submit_btn" onclick="submit();">
+        <button>Submit</button>
+      </div>
+    </div>
+
+   <div id="thanks_card" style="display: none;">
+      <div class="image">
+        <img src="star (2).png" alt="thank you illustration image" width="70px" height="70px">
+      </div>
+
+      <div class="result">
+        <p>You selected <span id="result"></span> out of 5</p>
+      </div>
+
+      <div class="text">
+        <h1>Thank you!</h1>
+        <p>We appreciate you taking the time to give a rating. If you ever need more support, don’t hesitate to get in touch!</p>
+      </div>
+    </div>
+   </div>
+
+  </main>
+  <button class="back-button" onclick="goBack()">Back</button>
+  <script>
+    //Function to get elements
+elem = (x) =>{
+	return document.getElementById(x);
+}
+var rating_card = elem("rating_card");
+var thanks_card = elem("thanks_card");
+var result = elem("result");
+var rate_btn = document.querySelectorAll("li button");
+let rate = " ";
+
+active = (y) => {
+
+	for(let i = 1; i <= 5; i++){
+		if(i==y){
+			rate_btn[i-1].style.background = "var(--Orange)";
+			rate_btn[i-1].style.color = "var(--White)";
+		}else{
+			rate_btn[i-1].style.background= "var(--Dark-Blue-2)"; 
+			rate_btn[i-1].style.color = "va(--Medium-Grey)";
+		}
+	}
+	rate = y;
+
+
+
+	
+}
+
+submit = () =>{
+	if (rate!=" ") {
+		result.innerText = rate;
+
+		rating_card.style.display = "none";
+
+		setTimeout(function(){
+			thanks_card.style.display = "block";
+		}, 200);
+
+	}else{
+		alert("Kindly choose a Rate for us!");
+	}
+
+}
+    function goBack() {
+  window.history.back();
+}
+  </script>
+</body>
+</html>

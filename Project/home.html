@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="home CSS.css">
+    <title>Home Page</title>
+</head>
+
+<body>
+    <div class="Page1">
+        <div class="NavBar">
+            <input type="image" src="Logo.png" width="100px" height="60px" />
+            <div class="Nav">
+
+                <div class="N1">
+                    <li>
+                        <a href="home.html">
+                            <h4>Home</h4>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Saved Images.html">
+                            <h4>Saved Images</h4>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Setting.html">
+                            <h4>Setting</h4>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Rate Us.html">
+                            <h4>Rate Us</h4>
+                        </a>
+                    </li>
+                </div>
+
+                <div class="menu-icon">☰</div>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a href="Form.html">Register</a>
+                    </li>
+                    <li>
+                        <a href="About.html">About Us</a>
+                    </li>
+                    <li>
+                        <a href="Account.html">Update Account</a>
+                    </li>
+                    <li>
+                        <a href="Question.html">Question</a>
+                    </li>
+                    <li>
+                        <a href="Help.html">Help</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="Mid">
+            <div id="M1">
+                <h1>Virtual Wardrobe</h1>
+            </div>
+            <div id="M2">
+                <h5>Making the world my own runway with one outfit at a time.</h5>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="P2">
+
+        <h1>Key Feature</h1>
+        <p>Virtual Wardrobe allow its users to view their dress in different templates before the stiching of dress</p>
+        <div class="card-container">
+            <div class="card" class="hidden">
+                <img src="img@.webp" alt="Card">
+                <div class="card-content">
+                    <h2>Style Cloth</h2>
+                    <p> You can style your cloth in different template that helps to select desgin that look better.</p>
+                    <a href="create Avatar.html" class="BTN">Create Avatar</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img.webp" alt="Card">
+                <div class="card-content">
+                    <h2>Create Avatar</h2>
+                    <p>You can create avatar of your cloth according to the Category you want to make your dress.</p>
+                    <a href="create Avatar.html" class="BTN">Create Avatar</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img@.webp" alt="Card">
+                <div class="card-content">
+                    <h2>Save Avatar</h2>
+                    <p>You can save their 3D avatar to view of their cloth to see it later and can show to other.</p>
+                    <a href="Saved images.html" class="BTN">View Avatar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-section-container">
+        <div class="feedback-pic">
+            <img src="feedbackpic.png" alt="Feedback">
+        </div>
+        <div class="feedback-section">
+            <h1>Your feedback is appreciated.</h1>
+            <p>
+                We value your thoughts and insights! Your feedback is essential in helping us enhance our services and
+                create a better experience for you. Share your suggestions, comments, or questions. Your feedback opens
+                doors
+                to new perspectives and opportunities.
+            </p>
+            <button>
+                <a href="Rate Us.html" style="color: white; text-decoration: none;">Rate Us</a>
+            </button>
+        </div>
+    </div>
+
+
+    <div class="P3">
+        <div class="footer">
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="Question.html">FAQ</a>
+                <a href="About.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="tel:+923036858804">+923036858804</a>
+                <a href="tel:+923094830934">+923094830934</a>
+                <a href="tel:+923417959569">+923417959569</a>
+            </div>
+            <div class="footer-section">
+                <h3>Email</h3>
+                <a>Nazimalatif@gmail.com</a>
+                <a>Mahaamjadbutt@gmail.com</a>
+                <a>Ghanwatahir@gamil.com</a>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    document.querySelector('.menu-icon').addEventListener('click', function () {
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        dropdownMenu.classList.toggle('show');  // Toggle the 'show' class to show/hide the menu
+    });
+
+</script>
+
+</html>

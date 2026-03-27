@@ -1,0 +1,74 @@
+/* Navbar Styling */
+.navbar {
+  background-color: #ac3b61; /* Dark Pink Color */
+  color: #f8f2de; /* Light Text */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  font-family: "Shantell Sans", cursive;
+  font-weight: bold;
+  text-shadow: 0px 0px 2px #123c69;
+}
+
+.go-back-button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: #f8f2de;
+  background-color: #123c69;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.go-back-button:hover {
+  background-color: #082646;
+}
+
+/* Main Content Styling */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #333;
+  text-align: center;
+}
+
+.container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Template Grid */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.template img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.template img:hover {
+  transform: scale(1.05);
+}

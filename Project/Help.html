@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="help.css">
+  <title>Help Page</title>
+</head>
+<body>
+  <div class="header">
+    <h1>How can we help you?</h1>
+    <input id="search" type="text" placeholder="Enter your search term" onkeyup="highlightCard()">
+  </div>
+
+  <div class="grid-container">
+    <div class="card" data-keywords="register">
+      <h3>Register</h3>
+      <p>Create your account today to unlock all the features of our website and stay connected. It's quick, and  free to register!</p>
+    </div>
+
+
+    <div class="card"  data-keywords="create avatar">
+      <h3>Create Avatar</h3>
+      <p>Choose the perfect dress template to match your style.And upload picture of your cloth to transform it into dress before swtiching  it.</p>
+    </div>
+
+    <div class="card" data-keywords="save avatar" >
+      <h3>Save Avatar</h3>
+      <p>The option to save an image allows you to download and store it for future reference.It is helpful when you don’t have internet.</p>
+    </div>
+
+    <div class="card" data-keywords="setting" >
+      <h3>Setting</h3>
+      <p>
+        Setting account information option allows you to update your personal details like username,email and password. </p>
+    </div>
+
+    <div class="card" data-keywords="rate us">
+      <h3>Rate Us</h3>
+      <p>Rate Us prompts users to provide feedback on their experience, helping improve services or products. </p>
+    </div>
+
+    <div class="card" data-keywords="fqa">
+        <h3>FAq</h3>
+        <p>This option provides  answers to common queries, helping users find solutions without needing direct support. </p>
+      </div>
+
+  </div>
+
+  <script>
+    function highlightCard() {
+      const searchInput = document.getElementById("search").value.toLowerCase();
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        // Get keywords from the card
+        const keywords = card.getAttribute("data-keywords");
+
+        // Add or remove the highlight class based on the search term
+        if (keywords.includes(searchInput) && searchInput !== "") {
+          card.classList.add("highlight");
+        } else {
+          card.classList.remove("highlight");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="Form CSS.css">
+	<title>Register/Login Form</title>
+</head>
+
+<body>
+	<div class="main">
+		<input type="checkbox" id="chk" aria-hidden="true">
+		<div class="signup">
+			<form id="registerForm" onsubmit="return B1(event)">
+
+				<label for="chk" aria-hidden="true">Register </label>
+				<img src="Avatar.png" alt="avatarr" />
+				<input type="text" placeholder="User name" id="UserName" required>
+				<input type="email" placeholder="Email" id="Email" required>
+				<input type="password" placeholder="Password" id="Password" required>
+				<input type="password" placeholder="Confirm Password" id="ConfirmPassword" required>
+				<button type="submit">Register</button>
+			</form>
+		</div>
+
+		<div class="login">
+			<form id="loginForm" onsubmit="return B2(event)">
+				<label for="chk" aria-hidden="true">Login</label>
+				<input type="email" placeholder="Email" id="Emal" required>
+				<input type="password" placeholder="Password" id="Pasword" required>
+				<button type="submit">Login</button>
+			</form>
+		</div>
+	</div>
+	<script src="Form.js"></script>
+</body>
+</html>
